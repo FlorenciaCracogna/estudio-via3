@@ -25,8 +25,8 @@ export default function Nosotros() {
           </h2>
           <div className="flex flex-col gap-4 text-center lg:text-left">
             <p className="font-poppins text-lg md:text-xl font-medium leading-snug text-gray-900">
-              Somos una red de profesionales, consultores y organizaciones
-              especializadas en aprendizaje organizacional, desarrollo del
+              Somos una red de profesionales, consultores y firmas
+              especializadas en aprendizaje corporativo, desarrollo del
               talento y transformación de capacidades.
             </p>
             <p className="font-roboto text-base md:text-lg leading-relaxed text-gray-700">

@@ -18,6 +18,7 @@ Sitio web institucional para **Estudio Vía3**, desarrollado de forma freelance.
 - [Variables de entorno](#-variables-de-entorno)
 - [Sanity CMS](#-sanity-cms)
 - [Decisiones técnicas](#-decisiones-técnicas)
+- [Deploy en Vercel](#-deploy-en-vercel)
 - [Capturas](#-capturas)
 - [Autora](#-autora)
 
@@ -151,6 +152,52 @@ Desde el Studio se pueden crear, editar y publicar novedades. Los cambios se ref
 - **El contenido está separado en dos tipos.** El contenido estable (equipo, clientes, partners, soluciones) está en archivos `data/*.ts` tipados. El contenido que cambia seguido (novedades) está en Sanity. Esto mantiene el CMS simple para el cliente.
 - **Las imágenes están en Cloudinary.** Se optimizan y se sirven desde una CDN, y el repositorio queda más liviano.
 - **Actualización de contenido en dos capas:** la Live Content API de Sanity (`<SanityLive />`) refleja los cambios en tiempo real mientras hay visitantes en el sitio. Además, un webhook (`/api/revalidate`) limpia el caché de Next.js cada vez que se crea, edita o borra una novedad. Así, los cambios del cliente se ven siempre, aunque nadie tenga el sitio abierto en ese momento.
+
+---
+
+## ▲ Deploy en Vercel
+
+El sitio se deploya en Vercel, que detecta Next.js solo: no hace falta archivo de configuración. Al importar el repositorio, la rama de producción es `main`.
+
+Las imágenes no pasan por el optimizador de Vercel. Un loader global ([`src/lib/image-loader.ts`](src/lib/image-loader.ts)) las pide directo a Cloudinary o a Sanity, que hacen el resize, así que no consumen la cuota de Image Optimization.
+
+### 1. Variables de entorno
+
+Se cargan en **Settings → Environment Variables**, para Production y Preview:
+
+| Variable | Para qué | Nota |
+|---|---|---|
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Proyecto de Sanity | Se lee **en el build**: sin ella, el build falla |
+| `NEXT_PUBLIC_SANITY_DATASET` | Dataset (`production`) | Se lee **en el build** |
+| `SANITY_REVALIDATE_SECRET` | Firma del webhook de `/api/revalidate` | Secreta. Tiene que coincidir con el *secret* del webhook |
+| `RESEND_API_KEY` | Envío de mails del formulario | Secreta |
+| `CONTACT_EMAIL` | Casilla que recibe las consultas | |
+
+`NEXT_PUBLIC_SANITY_API_VERSION` es opcional (por defecto `2026-06-30`). Si cambia una variable `NEXT_PUBLIC_*`, hay que volver a deployar, porque queda fija en el build.
+
+### 2. CORS de Sanity
+
+En [sanity.io/manage](https://www.sanity.io/manage) → proyecto → **API → CORS origins**, agregá:
+
+| Origen | Allow credentials |
+|---|---|
+| `https://<proyecto>.vercel.app` | ✅ |
+| `https://estudiovia3.com.ar` (y `https://www.estudiovia3.com.ar` si se usa) | ✅ |
+
+Las credentials hacen falta para iniciar sesión en el Studio embebido (`/studio`). Sin el origen, además, `<SanityLive />` no se conecta y en la consola aparece un error de CORS. **No uses un comodín como `https://*.vercel.app` con credentials:** cualquier sitio de Vercel quedaría habilitado. Para probar el Studio en un preview, agregá esa URL puntual y borrala después.
+
+### 3. Webhook de Sanity
+
+En **API → Webhooks → Create webhook**:
+
+- **URL:** `https://estudiovia3.com.ar/api/revalidate`. Mientras no esté el dominio, usá la URL `.vercel.app` y actualizala después.
+- **Dataset:** `production`
+- **Trigger on:** Create, Update y Delete
+- **Filter:** `_type == "novedad"`
+- **HTTP method:** POST
+- **Secret:** el mismo valor que `SANITY_REVALIDATE_SECRET`
+
+Para probarlo, editá una novedad y fijate en **Webhooks → Attempts log**: tiene que responder `200 {"revalidated": true}`. Un `401` indica que el secret no coincide.
 
 ---
 
