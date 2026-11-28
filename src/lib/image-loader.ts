@@ -6,9 +6,9 @@ import type { ImageLoaderProps } from "next/image";
  * Loader global de next/image (images.loaderFile en next.config.ts).
  *
  * Cada imagen se pide directo a su origen, que hace el resize y la conversión
- * de formato. Así no pasan por el optimizador de la plataforma (Image CDN de
- * Netlify u optimizador de Vercel) y no consumen su ancho de banda ni su cuota.
- * No depende de ninguna plataforma: funciona igual en Netlify, Vercel o local.
+ * de formato. Así no pasan por el optimizador de la plataforma (Image
+ * Optimization de Vercel) y no consumen su cuota.
+ * No depende de ninguna plataforma: funciona igual en Vercel o en local.
  *
  * - res.cloudinary.com: agrega f_auto, q_auto y c_limit,w_<ancho> AL FINAL de
  *   las transformaciones que ya trae la URL (c_crop, c_thumb, g_face, e_trim…).
