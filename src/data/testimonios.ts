@@ -26,6 +26,17 @@ function logoCliente(nombre: string): string {
 
 export const testimonios: Testimonio[] = [
   {
+    id: "juan-gaspari",
+    texto: [
+      "“La capacidad técnica del equipo de Vía3 es excelente; se destacan por preparar muy bien el terreno mediante instancias previas para consensuar y proponer objetivos claros. Tras sus intervenciones, dejaron una huella profunda en nuestra estructura administrativa: logramos construir un equipo con identidad propia que supo valorar y apropiarse de las buenas prácticas a pesar de los cambios. Como cliente, estoy más que satisfecho; todos quedamos sorprendidos con los hallazgos y profundamente comprometidos con la propuesta, siempre a la expectativa de volver a trabajar juntos.”",
+    ],
+    nombre: "Juan Gaspari",
+    cargo: "Gerente General",
+    empresa: "Elecnor de Argentina S.A.",
+    linkedin: "https://www.linkedin.com/in/juanegaspari/",
+    logo: logoCliente("Elecnor"),
+  },
+  {
     id: "soledad-cambiaso",
     texto: [
       "“Trabajar junto a Vía3 ha sido una experiencia muy enriquecedora para Avalian. Nos acompañaron en la creación de las escuelas de Ventas y de Atención, que hoy forman parte de la Universidad Avalian: espacios que permiten a nuestros colaboradores desarrollar habilidades, compartir experiencias y fortalecer sus prácticas cotidianas. Destaco especialmente la generosidad de Julio y su equipo para compartir su conocimiento y experiencia, así como su cercanía y compromiso para construir propuestas conectadas con nuestras necesidades.”",
